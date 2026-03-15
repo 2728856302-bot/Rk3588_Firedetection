@@ -1,0 +1,3 @@
+# Requirements for the RKNN3588 YOLOv8 Python project
+opencv-python
+pyyaml

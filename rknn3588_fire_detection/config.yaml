@@ -1,0 +1,28 @@
+# Optional file/video input settings
+video_source: "./33.mp4"
+mode: "video"
+image_path: "./test.jpg"
+
+# RKNN settings
+model_path: "./model/yolov8.rknn"
+thread_count: 3
+
+# Display / capture settings
+frame_width: 640
+frame_height: 480
+show_fps_interval: 30
+
+# ELF2 + OV13855 camera settings
+camera_source: "/dev/video11"
+camera_candidates:
+  - "/dev/video11"
+camera_backend: "auto"
+camera_auto_detect: true
+camera_prefer_kind: "auto"
+camera_format: "NV12"
+camera_fps: 30
+camera_pipeline: "v4l2src device=/dev/video11 ! video/x-raw,format=NV12,width=640,height=480,framerate=30/1 ! videoconvert ! video/x-raw,format=BGR ! appsink drop=true max-buffers=1 sync=false"
+
+# Optional DeepSeek settings
+# deepseek_path: "/path/to/llm_demo"
+# deepseek_model: "/path/to/model.rkllm"
